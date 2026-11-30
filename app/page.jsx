@@ -402,7 +402,7 @@ const HeroSection = () => {
       {/* Subtle upper-right Framer-style spec badge */}
       <div
         aria-hidden="true"
-        className="hidden lg:flex items-center gap-2 absolute top-6 right-10 xl:right-14 z-20 px-3 py-1.5 rounded-full border border-white/10 bg-[#111114]/80 backdrop-blur-md pointer-events-none select-none"
+        className="hidden lg:flex items-center gap-2 absolute top-6 right-10 xl:right-14 z-20 px-3 py-1.5 rounded-full border border-white/10 bg-[#111114]/45 backdrop-blur-md pointer-events-none select-none"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
         <span className="text-[11px] font-mono tracking-wider text-white/80 uppercase">

@@ -45,7 +45,7 @@ const Social = ({ containerStyles, iconStyles }) => {
           href={item.path}
           className={
             iconStyles ||
-            "w-10 h-10 rounded-full border border-white/10 bg-[#111114] flex items-center justify-center text-[var(--muted)] hover:text-white hover:border-[var(--accent)] hover:bg-[rgba(255,85,0,0.16)] hover:shadow-[0_0_20px_rgba(255,85,0,0.35)] transition-all duration-300 text-sm"
+            "w-10 h-10 rounded-full border border-white/10 bg-[#111114]/50 backdrop-blur-md flex items-center justify-center text-[var(--muted)] hover:text-white hover:border-[var(--accent)] hover:bg-[rgba(255,85,0,0.16)] hover:shadow-[0_0_20px_rgba(255,85,0,0.35)] transition-all duration-300 text-sm"
           }
           target="_blank"
           rel="noopener noreferrer"
