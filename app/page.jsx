@@ -295,16 +295,22 @@ const HeroSection = () => {
     <section
       id="hero"
       ref={heroRef}
-      className="relative overflow-hidden min-h-[calc(100vh-68px)] pt-8 md:pt-12 pb-0 flex flex-col justify-between border-b border-[rgba(78,134,235,0.24)]"
+      className="relative overflow-hidden min-h-[calc(100vh-68px)] pt-8 md:pt-12 pb-0 flex flex-col justify-between border-b border-white/[0.08]"
     >
-      {/* Subtle Prussian studio glows (kept clear of headline text for sharp contrast) */}
+      {/* Framer architectural blueprint gridlines */}
       <div
         aria-hidden="true"
-        className="ambient-glow bottom-6 right-6 lg:right-20 w-[420px] h-[420px] bg-[#1453ad] opacity-25"
+        className="framer-grid-bg absolute inset-0 pointer-events-none z-0"
+      />
+
+      {/* Warm Framer studio spotlight behind hero right & portrait */}
+      <div
+        aria-hidden="true"
+        className="ambient-glow top-10 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-[#ff5500] opacity-[0.12]"
       />
       <div
         aria-hidden="true"
-        className="ambient-glow bottom-0 right-16 lg:right-36 w-[320px] h-[320px] bg-[#e91e8c] opacity-15"
+        className="ambient-glow bottom-0 right-8 lg:right-24 w-[420px] h-[420px] bg-[#ff7729] opacity-[0.16]"
       />
 
       <div className="container mx-auto px-4 md:px-6 relative z-20 flex-1 flex flex-col justify-between">
@@ -312,30 +318,24 @@ const HeroSection = () => {
         <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center pt-2 pb-4 lg:pb-6">
           {/* Left Half: Text, Badge, CTAs */}
           <div className="w-full lg:w-[62%] xl:w-[60%] text-left relative z-20">
+            {/* Framer Announcement Pill */}
+            <div className="inline-flex items-center gap-2.5 mb-5 hero-stagger-3">
+              <div className="status-badge">
+                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse-green" />
+                <span>Open to Work • AI/ML &amp; Full-Stack</span>
+                <span className="text-[var(--accent-hover)] font-mono text-xs">Pune</span>
+              </div>
+            </div>
+
             {/* Two-Tone Hero Headline */}
             <h1 className="hero-headline mb-4">
               <span className="block text-white hero-line-1">
                 Hi, I&apos;m Tushar Pawar
               </span>
-              <span className="block text-[var(--accent)] hero-line-2">
+              <span className="block bg-gradient-to-r from-[#ff9933] via-[#ff6a1a] to-[#ff5500] bg-clip-text text-transparent hero-line-2">
                 ML Engineer &amp; Data Scientist
               </span>
             </h1>
-
-            {/* Outlined Pill / Badge Row (Tata Crucible broadcast-pill style) */}
-            <div className="flex flex-wrap items-center gap-3 mb-4 hero-stagger-3">
-              <span className="text-sm md:text-base font-medium text-[var(--muted)]">
-                Open for
-              </span>
-              <span className="text-sm md:text-base font-extrabold tracking-wide text-white uppercase">
-                AI/ML &amp; Full-Stack
-              </span>
-              <div className="status-badge py-1.5 px-3.5 text-xs md:text-sm">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse-green" />
-                <span>Open to Work</span>
-                <span className="text-[var(--muted)] text-xs">• Pune</span>
-              </div>
-            </div>
 
             {/* Subtitle */}
             <p className="text-sm md:text-base text-[var(--muted)] max-w-xl mb-6 leading-relaxed hero-stagger-3">
@@ -346,9 +346,9 @@ const HeroSection = () => {
               with precision, innovation and impact.
             </p>
 
-            {/* CTAs + Social */}
+            {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 mb-5 hero-stagger-4">
-              <a href="#contact" className="pill-btn pill-btn-magenta py-2.5 px-6 text-sm">
+              <a href="#contact" className="pill-btn pill-btn-orange py-2.5 px-6 text-sm">
                 Hire Me <BsArrowUpRight className="text-sm" />
               </a>
               <a href="#about" className="pill-btn pill-btn-outline py-2.5 px-6 text-sm">
@@ -369,22 +369,22 @@ const HeroSection = () => {
                 <img
                   src="/photo.png"
                   alt="Tushar Pawar portrait cutout"
-                  className="w-full h-auto object-contain drop-shadow-[0_18px_40px_rgba(2,11,26,0.85)]"
+                  className="w-full h-auto object-contain drop-shadow-[0_18px_40px_rgba(0,0,0,0.9)]"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        {/* "Presented by"-style Bottom Tech Stack Row */}
+        {/* Bottom Tech Stack Row */}
         <div className="relative z-20 pb-5 pt-2 lg:w-[62%]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--muted)] mb-2.5">
+          <p className="text-[11px] font-mono font-medium uppercase tracking-[0.18em] text-[var(--muted)] mb-2.5">
             Core Stack &amp; Platforms:
           </p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             {featuredHeroStack.map((item, idx) => (
               <div key={item.name} className="flex items-center gap-4 sm:gap-5">
-                <div className="flex items-center gap-2 text-white/90 hover:text-white transition-colors">
+                <div className="flex items-center gap-2 text-white/90 hover:text-[var(--accent-hover)] transition-colors">
                   <span className="text-base sm:text-lg text-white">{item.icon}</span>
                   <span className="text-xs sm:text-sm font-semibold tracking-tight">
                     {item.name}
@@ -399,25 +399,23 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Subtle upper-right watermark crest (matches reference top-right emblem) */}
+      {/* Subtle upper-right Framer-style spec badge */}
       <div
         aria-hidden="true"
-        className="hidden lg:flex flex-col items-center absolute top-6 right-10 xl:right-14 z-20 opacity-80 pointer-events-none select-none"
+        className="hidden lg:flex items-center gap-2 absolute top-6 right-10 xl:right-14 z-20 px-3 py-1.5 rounded-full border border-white/10 bg-[#111114]/80 backdrop-blur-md pointer-events-none select-none"
       >
-        <div className="w-10 h-10 rounded-xl border border-white/25 bg-white/5 backdrop-blur-sm flex items-center justify-center">
-          <span className="text-xs font-extrabold tracking-widest text-white">TP</span>
-        </div>
-        <span className="text-[8px] font-semibold tracking-[0.25em] text-white/80 uppercase mt-1">
-          PUNE • IN
+        <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+        <span className="text-[11px] font-mono tracking-wider text-white/80 uppercase">
+          9.36 CGPA • M.Tech
         </span>
       </div>
 
-      {/* Desktop Cutout Photo Anchored Bottom-Right (waist-up showing tablet, fits cleanly in viewport) */}
+      {/* Desktop Cutout Photo Anchored Bottom-Right inside subtle Framer spotlight */}
       <div className="hidden lg:flex items-end justify-end absolute bottom-0 right-2 xl:right-10 h-[72vh] max-h-[540px] min-h-[380px] z-10 pointer-events-none select-none">
-        {/* Rim spotlight halo behind cutout portrait */}
+        {/* Orange rim spotlight halo behind cutout portrait */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-4 bottom-4 top-10 rounded-full bg-[radial-gradient(circle,rgba(29,99,200,0.42)_0%,rgba(233,30,140,0.16)_48%,transparent_72%)] blur-2xl"
+          className="absolute inset-x-4 bottom-4 top-10 rounded-full bg-[radial-gradient(circle,rgba(255,85,0,0.34)_0%,rgba(255,140,36,0.12)_48%,transparent_72%)] blur-2xl"
         />
         <div className="hero-image-enter h-full">
           <div
@@ -427,7 +425,7 @@ const HeroSection = () => {
             <img
               src="/photo.png"
               alt="Tushar Pawar portrait cutout"
-              className="h-full w-auto object-contain object-bottom drop-shadow-[0_20px_50px_rgba(2,11,26,0.9)]"
+              className="h-full w-auto object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
             />
           </div>
         </div>
@@ -470,14 +468,14 @@ const AboutSection = () => {
           {/* Education Card */}
           <div className="bento-card scroll-reveal">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(233,30,140,0.14)] border border-[rgba(233,30,140,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
                 <FaGraduationCap />
               </div>
               <h3 className="font-bold text-lg text-white">Education</h3>
             </div>
             <div className="space-y-5">
               {education.map((edu, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent-2)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
                   <p className="text-white font-medium text-sm">{edu.degree}</p>
                   <p className="text-[var(--muted)] text-xs mt-1">{edu.institution}</p>
                   <div className="flex flex-wrap items-center gap-3 mt-2">
@@ -535,7 +533,7 @@ const SkillsSection = () => {
             {[...allSkillNames, ...allSkillNames].map((name, i) => (
               <span key={i} className="marquee-item">
                 {name}
-                <span className="text-[rgba(78,134,235,0.4)] mx-4">•</span>
+                <span className="text-[rgba(255,85,0,0.45)] mx-4">•</span>
               </span>
             ))}
           </div>
@@ -606,13 +604,13 @@ const ProjectsSection = () => {
               </div>
 
               {/* Links */}
-              <div className="flex gap-3 mt-auto pt-4 border-t border-[rgba(78,134,235,0.22)]">
+              <div className="flex gap-3 mt-auto pt-4 border-t border-white/[0.08]">
                 {project.github && (
                   <Link
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[rgba(29,99,200,0.18)] hover:bg-[rgba(233,30,140,0.2)] border border-[rgba(78,134,235,0.36)] hover:border-[var(--accent)] transition-all duration-300 text-white text-xs font-medium"
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-[rgba(255,85,0,0.16)] border border-white/[0.12] hover:border-[var(--accent)] transition-all duration-300 text-white text-xs font-medium"
                   >
                     <FaGithub className="text-sm" />
                     <span>GitHub</span>
@@ -623,7 +621,7 @@ const ProjectsSection = () => {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pill-btn pill-btn-magenta py-2 px-4 text-xs"
+                    className="pill-btn pill-btn-orange py-2 px-4 text-xs"
                   >
                     <BsArrowUpRight className="text-sm" />
                     <span>Live</span>
@@ -695,7 +693,7 @@ const ExperienceSection = () => {
               </div>
 
               {/* Key Achievements */}
-              <div className="pt-6 border-t border-[rgba(78,134,235,0.22)]">
+              <div className="pt-6 border-t border-white/[0.08]">
                 <h4 className="text-white/85 text-xs uppercase tracking-wider font-mono mb-3">
                   Key Achievements
                 </h4>
@@ -731,14 +729,14 @@ const AwardsSection = () => {
           {/* Achievements */}
           <div className="bento-card scroll-reveal">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(233,30,140,0.14)] border border-[rgba(233,30,140,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
                 <FaTrophy />
               </div>
               <h3 className="font-bold text-lg text-white">Achievements</h3>
             </div>
             <div className="space-y-5">
               {achievements.map((item, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent-2)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
                   <p className="text-white font-medium text-sm">{item.title}</p>
                   <p className="text-[var(--muted)] text-xs mt-2 leading-relaxed">
                     {item.description}
@@ -751,14 +749,14 @@ const AwardsSection = () => {
           {/* Certifications */}
           <div className="bento-card scroll-reveal">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(233,30,140,0.14)] border border-[rgba(233,30,140,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
                 <FaCertificate />
               </div>
               <h3 className="font-bold text-lg text-white">Certifications</h3>
             </div>
             <div className="space-y-5">
               {certifications.map((cert, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent-2)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
                   <p className="text-white font-medium text-sm">{cert.title}</p>
                   <p className="text-[var(--muted)] text-xs mt-1">{cert.details}</p>
                   <span className="text-[var(--accent-hover)] text-xs font-mono mt-2 inline-block">
@@ -779,7 +777,7 @@ const FooterSection = () => {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden py-20 px-4 md:px-8 border-t border-[rgba(78,134,235,0.26)] bg-[#020c1d]"
+      className="relative overflow-hidden py-20 px-4 md:px-8 border-t border-white/[0.08] bg-[#030304]"
     >
       <div className="container mx-auto max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
@@ -793,18 +791,18 @@ const FooterSection = () => {
                 href="tel:+918485833673"
                 className="flex items-center gap-2.5 text-[var(--muted)] hover:text-[var(--accent-hover)] transition-colors text-sm"
               >
-                <FaPhoneAlt className="text-xs text-[var(--accent-2)]" />
+                <FaPhoneAlt className="text-xs text-[var(--accent)]" />
                 <span>+91 84858 33673</span>
               </a>
               <a
                 href="mailto:pawartushar8485@gmail.com"
                 className="flex items-center gap-2.5 text-[var(--muted)] hover:text-[var(--accent-hover)] transition-colors text-sm"
               >
-                <FaEnvelope className="text-xs text-[var(--accent-2)]" />
+                <FaEnvelope className="text-xs text-[var(--accent)]" />
                 <span>pawartushar8485@gmail.com</span>
               </a>
               <div className="flex items-center gap-2.5 text-[var(--muted)] text-sm">
-                <FaMapMarkerAlt className="text-xs text-[var(--accent-2)]" />
+                <FaMapMarkerAlt className="text-xs text-[var(--accent)]" />
                 <span>Pune, Maharashtra - 411007</span>
               </div>
             </div>
@@ -859,7 +857,7 @@ const FooterSection = () => {
         </div>
 
         {/* Copyright */}
-        <div className="pt-6 border-t border-[rgba(78,134,235,0.22)] flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="pt-6 border-t border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-bold text-xl text-white">
             Tushar Pawar<span className="text-[var(--accent)]">.</span>
           </p>

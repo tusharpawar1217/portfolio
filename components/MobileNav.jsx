@@ -29,14 +29,14 @@ const MobileNav = () => {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Open navigation menu"
-        className="flex justify-center items-center p-2 rounded-lg text-[var(--header-text)] hover:bg-black/5 transition-colors"
+        className="flex justify-center items-center p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
       >
         <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
-      <SheetContent className="flex flex-col bg-[#04142c] border-l border-[rgba(78,134,235,0.32)]">
+      <SheetContent className="flex flex-col bg-[#050505] border-l border-white/10">
         <div className="mt-16 mb-12 text-center">
           <a href="#hero" onClick={(e) => handleClick(e, "#hero")}>
-            <span className="text-2xl font-bold text-white">
+            <span className="text-2xl font-extrabold text-white">
               Tushar<span className="text-[var(--accent)]">.</span>
             </span>
           </a>
@@ -59,7 +59,7 @@ const MobileNav = () => {
           <a
             href="#contact"
             onClick={(e) => handleClick(e, "#contact")}
-            className="pill-btn pill-btn-magenta"
+            className="pill-btn pill-btn-orange"
           >
             Let&apos;s Talk
           </a>

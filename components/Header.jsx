@@ -18,44 +18,41 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 left-0 right-0 z-50 w-full metallic-header ${
-        scrolled ? "scrolled py-2 xl:py-2.5" : "py-3 xl:py-3.5"
+      className={`sticky top-0 left-0 right-0 z-50 w-full framer-header ${
+        scrolled ? "scrolled py-2.5 xl:py-3" : "py-3.5 xl:py-4"
       }`}
     >
       <div className="container mx-auto flex justify-between items-center gap-6 px-4 md:px-6">
-        {/* Logo on the left */}
+        {/* Framer-style Logo on left */}
         <a
           href="#hero"
-          className="flex items-center gap-3 hover:opacity-85 transition-opacity duration-300 shrink-0"
+          className="flex items-center gap-3 hover:opacity-90 transition-opacity duration-200 shrink-0"
         >
-          <span className="text-xl xl:text-2xl font-bold tracking-tight text-[var(--header-text)]">
-            TP<span className="text-[var(--accent)]">.</span>
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff5500] to-[#ff8524] text-white text-sm font-extrabold tracking-tight shadow-[0_0_20px_rgba(255,85,0,0.45)]">
+            TP
           </span>
-          <div className="hidden sm:flex flex-col border-l border-[#04142c]/25 pl-3 gap-0.5 leading-none">
-            <span className="text-[10px] font-semibold tracking-wider text-[var(--header-text)] uppercase">
-              Beyond Visuals
+          <div className="hidden sm:flex flex-col border-l border-white/15 pl-3 gap-0.5 leading-none">
+            <span className="text-[11px] font-bold tracking-wide text-white">
+              Tushar Pawar
             </span>
-            <span className="text-[9px] font-medium tracking-wider text-[var(--header-muted)] uppercase">
-              Built with Visions
+            <span className="text-[9px] font-mono tracking-wider text-[var(--muted)] uppercase">
+              ML &amp; Full-Stack
             </span>
           </div>
         </a>
 
-        {/* Nav links in center/right */}
+        {/* Center Nav */}
         <div className="hidden lg:flex items-center gap-8">
           <Nav />
         </div>
 
-        {/* Far-right emblem badge + CTA */}
+        {/* Far-right Badge + Orange CTA */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <div
-            className="flex flex-col items-center justify-center px-2.5 py-1 rounded-lg bg-[#0b4ca6]/10 border border-[#0b4ca6]/30 text-[#093e8a] leading-none"
-            aria-label="Tushar Pawar Monogram"
-          >
-            <span className="text-xs font-extrabold tracking-widest">TP</span>
-            <span className="text-[7px] font-bold tracking-[0.2em] uppercase mt-0.5">AI • ML</span>
-          </div>
-          <a href="#contact" className="pill-btn pill-btn-magenta text-sm py-2 px-5">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-xs font-medium text-[var(--muted)]">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-green" />
+            Available
+          </span>
+          <a href="#contact" className="pill-btn pill-btn-orange text-sm py-2 px-5">
             Let&apos;s Talk
           </a>
         </div>

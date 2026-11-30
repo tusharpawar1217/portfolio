@@ -16,13 +16,11 @@ export default function RootLayout({ children }) {
       <head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <meta name="theme-color" content="#0d0b1e" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -31,13 +29,12 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
 
-        {/* Subtle bottom-left Prussian blue depth - hidden on mobile */}
+        {/* Subtle bottom-left warm orange ambient depth */}
         <div
           aria-hidden="true"
-          className="ambient-glow fixed -bottom-52 -left-52 w-[520px] h-[520px] bg-[#0e4391] opacity-20 z-0 hidden md:block"
+          className="ambient-glow fixed -bottom-56 -left-56 w-[520px] h-[520px] bg-[#ff5500] opacity-[0.14] z-0"
         />
 
-        {/* Splash cursor works on both desktop and mobile touch */}
         <SplashCursor
           SIM_RESOLUTION={128}
           DYE_RESOLUTION={1024}

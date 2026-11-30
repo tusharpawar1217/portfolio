@@ -11,57 +11,37 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: {
-        DEFAULT: "1rem",
-        sm: "1.5rem",
-        md: "2rem",
-        lg: "2.5rem",
-        xl: "3rem",
-      },
+      padding: "15px",
     },
     screens: {
-      xs: '375px',
       sm: '640px',
       md: '768px',
-      lg: '1024px',
-      xl: '1280px',
-      '2xl': '1536px',
+      lg: '960px',
+      xl: '1200px',
     },
     fontFamily: {
-      sans: ["var(--font-primary)", "'Poppins'", "sans-serif"],
-      primary: ["var(--font-primary)", "'Poppins'", "sans-serif"],
-      heading: ["var(--font-primary)", "'Poppins'", "sans-serif"],
+      sans: ["var(--font-primary)", "'Plus Jakarta Sans'", "sans-serif"],
+      primary: ["var(--font-primary)", "'Plus Jakarta Sans'", "sans-serif"],
+      heading: ["var(--font-primary)", "'Plus Jakarta Sans'", "sans-serif"],
       mono: ["'JetBrains Mono'", "monospace"],
     },
     extend: {
       colors: {
-        primary: "#04142c",
-        secondary: "#092246",
-        prussian: {
-          DEFAULT: "#061b3a",
-          deep: "#030e22",
-          light: "#0d356b",
-          bright: "#1d63c8",
-        },
+        primary: "#050505",
+        secondary: "#111114",
         accent: {
-          DEFAULT: "#e91e8c",
-          hover: "#ff4fa8",
-          light: "#ff66bb",
-          dark: "#cc0073",
-          purple: "#5e72ff",
+          DEFAULT: "#ff5500",
+          hover: "#ff7729",
+          light: "#ff9933",
+          dark: "#cc4400",
         },
-        magenta: {
-          DEFAULT: "#e91e8c",
-          light: "#ff4fa8",
-          dark: "#cc0073",
-          glow: "#e91e8c",
+        orange: {
+          DEFAULT: "#ff5500",
+          light: "#ff8c24",
+          dark: "#cc4400",
+          glow: "#ff5500",
         },
-        purple: {
-          DEFAULT: "#5e72ff",
-          light: "#8696ff",
-          dark: "#3e4fd1",
-        },
-        muted: "#c0cde3",
+        muted: "#a1a1aa",
       },
       keyframes: {
         "accordion-down": {
