@@ -612,3 +612,162 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════ */
+/*  MOBILE OPTIMIZATIONS                      */
+/* ═══════════════════════════════════════════ */
+
+/* Smooth scrolling on iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Prevent zoom on iOS input focus */
+  body {
+    font-size: 16px !important;
+  }
+
+  /* Optimize section padding for mobile */
+  .section-padding {
+    @apply py-16 md:py-24 xl:py-32 px-4;
+  }
+
+  /* Reduce heading sizes on mobile */
+  .section-heading {
+    font-size: clamp(2rem, 8vw, 3.5rem) !important;
+    line-height: 1.1;
+  }
+
+  /* Optimize card padding on mobile */
+  .bento-card {
+    padding: 1.25rem;
+  }
+
+  /* Better button sizing for touch */
+  .pill-btn {
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  /* Optimize tech tags for mobile */
+  .tech-tag {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  /* Better form inputs on mobile */
+  .form-input {
+    font-size: 16px !important; /* Prevent zoom */
+    padding: 1rem 1.25rem;
+  }
+
+  /* Optimize marquee for mobile */
+  .marquee-item {
+    font-size: clamp(1.5rem, 6vw, 3rem);
+  }
+
+  /* Disable complex animations on mobile for performance */
+  .bento-card::before {
+    display: none;
+  }
+
+  /* Film grain reduced on mobile for performance */
+  body::before {
+    opacity: 0.03;
+  }
+
+  /* Ambient glow reduced on mobile */
+  body::after {
+    opacity: 0.15;
+    filter: blur(80px);
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover states on touch devices */
+  .bento-card:hover {
+    transform: translateY(0) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 0 rgba(233, 30, 140, 0) !important;
+    border-color: var(--border-subtle) !important;
+  }
+
+  .pill-btn:hover {
+    transform: translateY(0) !important;
+  }
+
+  .tech-tag:hover {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+  }
+
+  /* Add tap highlight for better UX */
+  a, button {
+    -webkit-tap-highlight-color: rgba(233, 30, 140, 0.2);
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  /* Further reduce padding on small screens */
+  .section-padding {
+    @apply py-12 px-3;
+  }
+
+  .bento-card {
+    padding: 1rem;
+  }
+
+  /* Stack grid items on small mobile */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Better stat cards on mobile */
+  .stat-number {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+  .section-padding {
+    @apply py-12;
+  }
+
+  /* Reduce hero padding in landscape */
+  .min-h-screen {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+}
+
+/* Performance: Reduce motion on low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .bento-card::before,
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+}
+
+/* PWA-ready: Hide scrollbar on standalone mode */
+@media (display-mode: standalone) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
