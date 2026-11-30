@@ -37,20 +37,18 @@ export default function RootLayout({ children }) {
           className="ambient-glow fixed -bottom-52 -left-52 w-[520px] h-[520px] bg-[#0e4391] opacity-20 z-0 hidden md:block"
         />
 
-        {/* Only render splash cursor on desktop with pointer */}
-        <div className="hidden md:block">
-          <SplashCursor
-            SIM_RESOLUTION={128}
-            DYE_RESOLUTION={1024}
-            DENSITY_DISSIPATION={1.45}
-            VELOCITY_DISSIPATION={0.55}
-            PRESSURE={0.8}
-            CURL={24}
-            SPLAT_RADIUS={0.16}
-            SPLAT_FORCE={4800}
-            COLOR_UPDATE_SPEED={10}
-          />
-        </div>
+        {/* Splash cursor works on both desktop and mobile touch */}
+        <SplashCursor
+          SIM_RESOLUTION={128}
+          DYE_RESOLUTION={1024}
+          DENSITY_DISSIPATION={1.45}
+          VELOCITY_DISSIPATION={0.55}
+          PRESSURE={0.8}
+          CURL={24}
+          SPLAT_RADIUS={0.16}
+          SPLAT_FORCE={4800}
+          COLOR_UPDATE_SPEED={10}
+        />
         <ScrollReveal />
         <Header />
         <main id="main-content" className="relative z-10">

@@ -30,19 +30,17 @@ export default function SplashCursor({
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-
+    
+    // Enable on all devices, only disable if user prefers reduced motion
     const updateEnabled = () => {
-      setEnabled(!motionQuery.matches && pointerQuery.matches);
+      setEnabled(!motionQuery.matches);
     };
     updateEnabled();
 
     motionQuery.addEventListener("change", updateEnabled);
-    pointerQuery.addEventListener("change", updateEnabled);
 
     return () => {
       motionQuery.removeEventListener("change", updateEnabled);
-      pointerQuery.removeEventListener("change", updateEnabled);
     };
   }, []);
 
@@ -102,6 +100,23 @@ export default function SplashCursor({
       dispatchCanvasEvent("mousedown", e.clientX, e.clientY);
     };
 
+    // Touch event handlers for mobile
+    const handleTouchMove = (e) => {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        advanceFireColor(0.08);
+        dispatchCanvasEvent("mousemove", touch.clientX, touch.clientY);
+      }
+    };
+
+    const handleTouchStart = (e) => {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        advanceFireColor(0.4);
+        dispatchCanvasEvent("mousedown", touch.clientX, touch.clientY);
+      }
+    };
+
     import("webgl-fluid").then((mod) => {
       if (cancelled || !canvas) return;
       const WebGLFluid = mod.default || mod;
@@ -136,6 +151,11 @@ export default function SplashCursor({
 
       window.addEventListener("mousemove", handleMouseMove, { passive: true });
       window.addEventListener("mousedown", handleMouseDown, { passive: true });
+      
+      // Add touch event listeners for mobile
+      window.addEventListener("touchmove", handleTouchMove, { passive: true });
+      window.addEventListener("touchstart", handleTouchStart, { passive: true });
+      
       colorTimer = setInterval(() => advanceFireColor(0.12), 110);
 
       // Faint opening smoky curl between headline and portrait (like Tata Crucible)
@@ -166,6 +186,8 @@ export default function SplashCursor({
       cancelled = true;
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchstart", handleTouchStart);
       if (colorTimer) clearInterval(colorTimer);
       if (introTimer) clearTimeout(introTimer);
       if (introRaf) cancelAnimationFrame(introRaf);
