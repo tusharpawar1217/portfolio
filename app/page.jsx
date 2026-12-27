@@ -468,10 +468,15 @@ const HeroSection = () => {
           </p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             {featuredHeroStack.map((item, idx) => (
-              <div key={item.name} className="flex items-center gap-4 sm:gap-5">
-                <div className="flex items-center gap-2 text-white/90 hover:text-[var(--accent-hover)] transition-colors">
-                  <span className="text-base sm:text-lg text-white">{item.icon}</span>
-                  <span className="text-xs sm:text-sm font-semibold tracking-tight">
+              <div key={item.name} className="flex items-center gap-4 sm:gap-5 group">
+                <div 
+                  className="flex items-center gap-2 text-white/90 hover:text-[var(--accent-hover)] transition-all duration-300 cursor-pointer"
+                  style={{ animationDelay: `${idx * 0.1}s` }}
+                >
+                  <span className="text-base sm:text-lg text-white group-hover:scale-125 group-hover:rotate-12 transition-all duration-300 inline-block">
+                    {item.icon}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold tracking-tight group-hover:text-[var(--accent-hover)]">
                     {item.name}
                   </span>
                 </div>
@@ -551,16 +556,16 @@ const AboutSection = () => {
           </div>
 
           {/* Education Card */}
-          <div className="bento-card scroll-reveal">
+          <div className="bento-card scroll-reveal group">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[rgba(255,85,0,0.25)] group-hover:shadow-[0_0_20px_rgba(255,85,0,0.4)]">
                 <FaGraduationCap />
               </div>
-              <h3 className="font-bold text-lg text-white">Education</h3>
+              <h3 className="font-bold text-lg text-white group-hover:text-[var(--accent-hover)] transition-colors">Education</h3>
             </div>
             <div className="space-y-5">
               {education.map((edu, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4 hover:border-l-4 transition-all duration-300 hover:pl-3">
                   <p className="text-white font-medium text-sm">{edu.degree}</p>
                   <p className="text-[var(--muted)] text-xs mt-1">{edu.institution}</p>
                   <div className="flex flex-wrap items-center gap-3 mt-2">
@@ -627,14 +632,19 @@ const SkillsSection = () => {
         {/* Category Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {categories.map((cat, catIdx) => (
-            <div key={catIdx} className="bento-card scroll-reveal">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mb-5">
+            <div key={catIdx} className="bento-card scroll-reveal group">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mb-5 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
                 {cat.title}
               </h3>
               <div className="flex flex-wrap gap-2.5">
                 {cat.items.map((skill, i) => (
-                  <div key={i} className="tech-tag group">
-                    <span className="text-base text-white/90 group-hover:text-[var(--accent-hover)] transition-colors">
+                  <div 
+                    key={i} 
+                    className="tech-tag group/skill"
+                    style={{ animationDelay: `${i * 0.05}s` }}
+                  >
+                    <span className="text-base text-white/90 group-hover/skill:text-[var(--accent-hover)] transition-all duration-300 group-hover/skill:scale-125 inline-block">
                       {skill.icon}
                     </span>
                     <span>{skill.name}</span>
@@ -969,16 +979,16 @@ const AwardsSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Achievements */}
-          <div className="bento-card scroll-reveal">
+          <div className="bento-card scroll-reveal group">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[rgba(255,85,0,0.25)] group-hover:shadow-[0_0_20px_rgba(255,85,0,0.4)]">
                 <FaTrophy />
               </div>
-              <h3 className="font-bold text-lg text-white">Achievements</h3>
+              <h3 className="font-bold text-lg text-white group-hover:text-[var(--accent-hover)] transition-colors">Achievements</h3>
             </div>
             <div className="space-y-5">
               {achievements.map((item, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4 hover:border-l-4 transition-all duration-300 hover:pl-3">
                   <p className="text-white font-medium text-sm">{item.title}</p>
                   <p className="text-[var(--muted)] text-xs mt-2 leading-relaxed">
                     {item.description}
@@ -989,16 +999,16 @@ const AwardsSection = () => {
           </div>
 
           {/* Certifications */}
-          <div className="bento-card scroll-reveal">
+          <div className="bento-card scroll-reveal group">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)]">
+              <div className="w-10 h-10 rounded-xl bg-[rgba(255,85,0,0.14)] border border-[rgba(255,85,0,0.3)] flex items-center justify-center text-[var(--accent-hover)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[rgba(255,85,0,0.25)] group-hover:shadow-[0_0_20px_rgba(255,85,0,0.4)]">
                 <FaCertificate />
               </div>
-              <h3 className="font-bold text-lg text-white">Certifications</h3>
+              <h3 className="font-bold text-lg text-white group-hover:text-[var(--accent-hover)] transition-colors">Certifications</h3>
             </div>
             <div className="space-y-5">
               {certifications.map((cert, i) => (
-                <div key={i} className="border-l-2 border-[var(--accent)] pl-4">
+                <div key={i} className="border-l-2 border-[var(--accent)] pl-4 hover:border-l-4 transition-all duration-300 hover:pl-3">
                   <p className="text-white font-medium text-sm">{cert.title}</p>
                   <p className="text-[var(--muted)] text-xs mt-1">{cert.details}</p>
                   <span className="text-[var(--accent-hover)] text-xs font-mono mt-2 inline-block">
